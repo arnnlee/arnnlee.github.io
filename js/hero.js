@@ -13,21 +13,18 @@
   var width = 0;
   var height = 0;
   var dpr = 1;
-  var morph = 0;
-  var morphDir = 1;
-  var hold = 180;
 
   function sample(label) {
     var off = document.createElement("canvas");
-    var ow = mobile ? 360 : 900;
-    var oh = mobile ? 200 : 520;
+    var ow = mobile ? 420 : 900;
+    var oh = mobile ? 280 : 560;
     off.width = ow;
     off.height = oh;
     var octx = off.getContext("2d");
     octx.fillStyle = "#fff";
     octx.textAlign = "center";
     octx.textBaseline = "middle";
-    octx.font = (mobile ? "800 78px" : "800 168px") + " 'Bricolage Grotesque', sans-serif";
+    octx.font = (mobile ? "800 150px" : "800 280px") + " 'Bricolage Grotesque', sans-serif";
     octx.fillText(label, ow / 2, oh / 2);
     var data = octx.getImageData(0, 0, ow, oh).data;
     var raw = [];
@@ -46,10 +43,15 @@
     }
     var spanX = Math.max(1, maxX - minX);
     var spanY = Math.max(1, maxY - minY);
+    var scale = Math.min(0.78 / spanX, 0.72 / spanY);
+    var drawnW = spanX * scale;
+    var drawnH = spanY * scale;
+    var originX = (1 - drawnW) / 2;
+    var originY = (1 - drawnH) / 2;
     return raw.map(function (p) {
       return {
-        x: 0.08 + ((p.x - minX) / spanX) * 0.84,
-        y: 0.28 + ((p.y - minY) / spanY) * 0.44
+        x: originX + (p.x - minX) * scale,
+        y: originY + (p.y - minY) * scale
       };
     });
   }
@@ -65,42 +67,26 @@
   }
 
   function build() {
-    var from = sample("INFRA");
-    var to = sample("AI");
-    var count = Math.max(from.length, to.length);
-    particles = [];
-    for (var i = 0; i < count; i++) {
-      var a = from[i % from.length];
-      var b = to[i % to.length];
-      particles.push({
+    var mark = sample("AL");
+    particles = mark.map(function (point) {
+      return {
         x: Math.random() * width,
         y: Math.random() * height,
-        ax: a.x,
-        ay: a.y,
-        bx: b.x,
-        by: b.y,
+        ax: point.x,
+        ay: point.y,
         vx: 0,
         vy: 0
-      });
-    }
+      };
+    });
   }
 
   function frame() {
     if (!running) return;
     ctx.clearRect(0, 0, width, height);
-    if (hold > 0) {
-      hold -= 1;
-    } else {
-      morph += 0.012 * morphDir;
-      if (morph >= 1) { morph = 1; morphDir = -1; hold = 140; }
-      if (morph <= 0) { morph = 0; morphDir = 1; hold = 160; }
-    }
-    var ease = morph * morph * (3 - 2 * morph);
-
     for (var i = 0; i < particles.length; i++) {
       var p = particles[i];
-      var tx = (p.ax + (p.bx - p.ax) * ease) * width;
-      var ty = (p.ay + (p.by - p.ay) * ease) * height;
+      var tx = p.ax * width;
+      var ty = p.ay * height;
       var dx = tx - p.x;
       var dy = ty - p.y;
       p.vx += dx * 0.045;
