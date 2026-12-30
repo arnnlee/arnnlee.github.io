@@ -1,49 +1,262 @@
+:root {
+  --bg: #f4efe6;
+  --bg-alt: #ebe3d6;
+  --ink: #161310;
+  --muted: #4a433c;
+  --accent: #9a3412;
+  --line: #d9cfc0;
+  --focus: #9a3412;
+  --now-bg: #161310;
+  --now-ink: #f4efe6;
+  --now-muted: #d8cfc2;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+html, body { margin: 0; }
+
 body {
-    font-family: 'Livvic', sans-serif;
-    padding-top: 100px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Source Serif 4", Georgia, serif;
+  line-height: 1.55;
 }
 
-.footer {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
+body.has-cursor { cursor: none; }
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
-a.button1{
-    display:inline-block;
-    padding:0.35em 1.2em;
-    border:0.1em solid rgb(50, 49, 49);
-    margin:0 0.3em 0.3em 0;
-    border-radius:0.12em;
-    box-sizing: border-box;
-    text-decoration:none;
-    font-family:'Roboto',sans-serif;
-    font-weight:300;
-    color:rgb(50, 49, 49);
-    text-align:center;
-    transition: all 0.2s;
-    }
-a.button1:hover{
-    color:#FFFFFF;
-    background-color: #000000;
-}
-@media all and (max-width:30em){
- a.button1{
-    display:block;
-    margin:0.4em auto;
-    }
+.skip {
+  position: absolute;
+  left: 0.75rem;
+  top: -3.5rem;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 0.55rem 0.8rem;
+  z-index: 40;
+  cursor: pointer;
 }
 
-.bouncy{
-    animation:bouncy 5s infinite linear;
-    position:relative;
-    }
-@keyframes bouncy {
- 0%{top:0em}
- 40%{top:0em}
- 43%{top:-0.9em}
- 46%{top:0em}
- 48%{top:-0.4em}
- 50%{top:0em}
- 100%{top:0em;}
+.skip:focus { top: 0.75rem; }
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 20;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+}
+
+.cursor {
+  position: fixed;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  pointer-events: none;
+  z-index: 30;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: multiply;
+}
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.2rem;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.brand, nav a { text-decoration: none; }
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.85rem;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.92rem;
+}
+
+.hero, .chapter, .record, .close {
+  min-height: 100vh;
+  padding: 8vh 6vw 10vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero h1, .chapter h2, .record h2, .close h1, .close h2 {
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 0.86;
+  margin: 0;
+}
+
+.hero h1 { font-size: clamp(4.8rem, 16vw, 11rem); }
+.hero h1 span { display: block; }
+
+.kicker, .num, .scroll-cue, .sub, .roles span, .log span, .edu, .site-footer {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+.kicker, .num, .scroll-cue {
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.sub {
+  max-width: 34rem;
+  margin: 1.1rem 0 0;
+  font-size: 1.08rem;
+  color: var(--muted);
+}
+
+.scroll-cue { margin-top: 2rem; }
+
+.chapter h2, .record h2, .close h1, .close h2 {
+  font-size: clamp(3.4rem, 10vw, 7.2rem);
+}
+
+.copy { max-width: 42rem; }
+
+.copy p, .contact-lead, .close p {
+  font-size: 1.15rem;
+}
+
+.chapter::before {
+  content: attr(data-word);
+  position: absolute;
+  right: -2vw;
+  bottom: -3vh;
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: clamp(5.5rem, 20vw, 15rem);
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(22, 19, 16, 0.14);
+  pointer-events: none;
+}
+
+.alt { background: var(--bg-alt); }
+
+.now {
+  background: var(--now-bg);
+  color: var(--now-ink);
+}
+
+.now .num, .now .copy p { color: var(--now-muted); }
+.now::before { -webkit-text-stroke-color: rgba(244, 239, 230, 0.16); }
+
+.roles, .log {
+  list-style: none;
+  margin: 1.4rem 0 0;
+  padding: 0;
+}
+
+.roles li, .log li {
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.now .roles li, .now .log li { border-top-color: rgba(244, 239, 230, 0.16); }
+
+.roles span, .log span {
+  display: block;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.now .roles span { color: var(--now-muted); }
+
+.roles strong, .log strong {
+  display: block;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.02rem;
+}
+
+.log div {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+.record { background: var(--bg); }
+
+.log { max-width: 46rem; }
+
+.log li {
+  display: grid;
+  gap: 0.2rem;
+}
+
+@media (min-width: 760px) {
+  .log li { grid-template-columns: 11rem 1fr; align-items: baseline; }
+}
+
+.edu { margin-top: 1.5rem; color: var(--muted); }
+
+.close {
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.magnet {
+  display: inline-flex;
+  padding: 0.45rem 0.15rem;
+  text-decoration: none;
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  letter-spacing: 0.04em;
+  border-bottom: 2px solid currentColor;
+  transition: transform 0.18s ease;
+}
+
+.site-footer {
+  padding: 1.4rem 6vw 2rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.not-found .close { min-height: 100vh; }
+
+@media (max-width: 720px) {
+  .hero, .chapter, .record, .close {
+    min-height: auto;
+    padding: 5.5rem 1.2rem 4rem;
+  }
+
+  .top { align-items: flex-start; }
+  nav { font-size: 0.85rem; gap: 0.65rem; }
+  .copy p, .contact-lead, .close p { font-size: 1.05rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body.has-cursor { cursor: auto; }
+  .cursor { display: none; }
+  .magnet { transition: none; }
 }
