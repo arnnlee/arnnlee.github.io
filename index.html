@@ -6,32 +6,33 @@
   <title>Aaron Lee · Director of Engineering &amp; Managed Services</title>
   <meta name="description" content="Aaron Lee is Director of Engineering and Managed Services at EmagineIT, building an AI-native platform for federal compliance. Previously Hulu, Disney, and federal cloud infrastructure. Ashburn, VA.">
   <link rel="canonical" href="https://arnnlee.com/">
-  <meta name="theme-color" content="#f4efe6">
+  <meta name="theme-color" content="#07090c">
+  <meta name="color-scheme" content="dark">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://arnnlee.com/">
   <meta property="og:title" content="Aaron Lee · Director of Engineering &amp; Managed Services">
-  <meta property="og:description" content="From infrastructure to AI-native federal compliance. FedRAMP, CMMC, GovCloud, and engineering leadership.">
+  <meta property="og:description" content="Aaron Lee, Director of Engineering and Managed Services at EmagineIT. AI-native federal compliance, FedRAMP, CMMC, and engineering leadership.">
   <meta property="og:image" content="https://arnnlee.com/images/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Aaron Lee · Director of Engineering &amp; Managed Services">
-  <meta name="twitter:description" content="From infrastructure to AI-native federal compliance. FedRAMP, CMMC, GovCloud, and engineering leadership.">
+  <meta name="twitter:description" content="Aaron Lee, Director of Engineering and Managed Services at EmagineIT. AI-native federal compliance, FedRAMP, CMMC, and engineering leadership.">
   <meta name="twitter:image" content="https://arnnlee.com/images/og.png">
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/images/favicon-32x32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="/images/favicon-16x16.png" sizes="16x16" type="image/png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="manifest" href="/images/site.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
   <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+  <div class="grain" aria-hidden="true"></div>
   <div class="cursor" id="cursor" aria-hidden="true"></div>
 
   <header class="top">
@@ -44,15 +45,30 @@
     </nav>
   </header>
 
+  <p class="clock">
+    <span>Ashburn</span>
+    <time id="ashburn-time" datetime="">--:--</time>
+  </p>
+
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-name">
-      <p class="kicker">Ashburn, VA</p>
-      <h1 id="hero-name">
-        <span>INFRA</span>
-        <span>TO AI</span>
-      </h1>
-      <p class="sub">Aaron Lee · Director of Engineering &amp; Managed Services · EmagineIT</p>
-      <p class="scroll-cue">Scroll the career</p>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="kicker">Ashburn, VA</p>
+        <h1 id="hero-name">
+          <span class="mask"><span class="mask-inner">AARON</span></span>
+          <span class="mask"><span class="mask-inner">LEE</span></span>
+        </h1>
+        <p class="sub">Director of Engineering &amp; Managed Services · EmagineIT</p>
+        <p class="chip">
+          <span class="pulse" aria-hidden="true"></span>
+          Currently building AI-native federal compliance at EmagineIT
+        </p>
+        <p class="scroll-cue">Scroll the career</p>
+      </div>
+      <div class="hero-stage" aria-hidden="true">
+        <canvas id="hero-field"></canvas>
+      </div>
     </section>
 
     <section class="chapter" id="summary" data-word="NOW" aria-labelledby="summary-heading">
@@ -201,6 +217,7 @@
 
   <script src="/js/vendor/gsap.min.js" defer></script>
   <script src="/js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="/js/vendor/lenis.min.js" defer></script>
   <script src="/js/app.js" defer></script>
 </body>
 </html>
