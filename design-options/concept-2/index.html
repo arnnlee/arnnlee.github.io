@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aaron Lee · Shell</title>
+  <meta name="description" content="Interactive terminal portfolio for Aaron Lee, Director of Engineering and Managed Services at EmagineIT.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#readable">Skip to readable profile</a>
+  <p class="proposal">Concept 2 · Shell · design proposal, not the live site</p>
+
+  <div class="shell" id="shell">
+    <header class="chrome">
+      <p class="dots" aria-hidden="true"><span></span><span></span><span></span></p>
+      <p>arnnlee — zsh — 80×24</p>
+      <button type="button" class="palette-btn" data-open-palette>⌘K</button>
+    </header>
+
+    <div class="term" id="term" role="log" aria-live="polite" aria-relevant="additions"></div>
+
+    <form class="prompt" id="prompt-form">
+      <label for="cmd"><span class="ps1">aaron@emagineit</span> ~ %</label>
+      <input id="cmd" name="cmd" autocomplete="off" spellcheck="false" autofocus>
+    </form>
+    <p class="help-line">Try <button type="button" data-run="help">help</button>, <button type="button" data-run="now">now</button>, <button type="button" data-run="path">path</button>, or press Ctrl+K.</p>
+  </div>
+
+  <div class="palette" id="palette" hidden>
+    <div class="palette-card" role="dialog" aria-modal="true" aria-labelledby="palette-title">
+      <h2 id="palette-title">Command palette</h2>
+      <input id="palette-input" type="search" placeholder="Jump to a command" autocomplete="off">
+      <ul id="palette-list"></ul>
+    </div>
+  </div>
+
+  <main id="readable" class="readable">
+    <h1>Aaron Lee</h1>
+    <p>Director of Engineering &amp; Managed Services at EmagineIT, Inc. Ashburn, VA.</p>
+    <p>Aaron leads the build of an AI-native platform for federal compliance (FedRAMP, CMMC). He manages a team of AI product engineers and is building a managed engineering services practice for DevSecOps, cloud infrastructure, and compliance engineering.</p>
+    <h2>Experience</h2>
+    <ul>
+      <li>EmagineIT, Inc. — Director of Engineering &amp; Managed Services (Apr 2026 – Present)</li>
+      <li>Digital Science — Head of Infrastructure &amp; Security Operations (Mar 2025 – Apr 2026)</li>
+      <li>Gemba DevOps LLC — Owner (Oct 2024 – Mar 2025)</li>
+      <li>Hulu — Software Engineering Manager, DevOps (Oct 2022 – Oct 2024)</li>
+      <li>Hulu — Lead Software Engineer, DevOps (Jun 2020 – Oct 2022)</li>
+      <li>FloQast — Senior DevOps Engineer (Jan 2020 – Jun 2020)</li>
+      <li>Wag Labs — Lead DevOps Engineer (Sep 2018 – Dec 2019)</li>
+      <li>Genius Sports — DevOps Engineer (Jan 2018 – Sep 2018)</li>
+      <li>SocialCode — DevOps Engineer (Mar 2017 – Dec 2017)</li>
+      <li>Videology — Tech Ops Engineer (Sep 2015 – Mar 2017)</li>
+      <li>Torrential Systems — Jr. Systems Administrator (Feb 2015 – Sep 2015)</li>
+    </ul>
+    <h2>Education</h2>
+    <p>Towson University, B.S. Information Technology, May 2015</p>
+    <h2>Contact</h2>
+    <p><a href="mailto:arnlee@pm.com">arnlee@pm.com</a> · <a href="https://www.linkedin.com/in/arnnlee/">LinkedIn</a> · <a href="https://github.com/arnnlee">GitHub</a></p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

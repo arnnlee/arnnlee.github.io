@@ -4,32 +4,28 @@ These mockups are **design proposals only**. They are not meant to be merged as 
 
 The current GitHub Pages files (`index.html`, `css/`, `images/`, `CNAME`) are unchanged.
 
-## Preview
+## Current direction
 
-Open `design-options/index.html` in a browser, or serve the repo root:
+Aaron rejected the first three portfolio mockups. The active concepts are motion-forward:
+
+- `concept-1/` Lattice — WebGL cursor field and scroll-pinned career journey
+- `concept-2/` Shell — interactive terminal and command palette
+- `concept-3/` Chapters — kinetic type and scroll-driven career chapters
+
+`option-a/`, `option-b/`, and `option-c/` are the rejected first round.
+
+## Preview
 
 ```bash
 python3 -m http.server 8080
 ```
 
-Then visit:
+Then open http://localhost:8080/design-options/
 
-- Gallery: http://localhost:8080/design-options/
-- Option A — Folio: http://localhost:8080/design-options/option-a/
-- Option B — Signal: http://localhost:8080/design-options/option-b/
-- Option C — Hearth: http://localhost:8080/design-options/option-c/
+## Content
 
-Each mockup is static HTML/CSS with a small theme script. No build step. GitHub Pages compatible.
+Source of truth is Aaron’s December 2026 resume. Public contact is email, LinkedIn, and GitHub. Phone number is not published. No portrait is required.
 
-## Content sources
+## Stack
 
-- Current site: name, portrait, tagline, LinkedIn, GitHub
-- This repository’s history: earlier titles, Towson University bio, Washington, DC / Los Angeles / Anaheim locations
-- Request brief: Director of Engineering, AI product engineering, previously Hulu and Disney, Ashburn / Northern Virginia
-- Public GitHub profile README: Ashburn, VA
-
-No projects, metrics, current employer, or resume were invented. Those gaps are listed in the pull request.
-
-## Suggested final stack
-
-Stay static for GitHub Pages. Plain HTML/CSS is enough for a personal homepage. If the rebuild grows (writing, case studies), Astro or Eleventy can still emit static files.
+Static HTML/CSS/JS. Concept 3 loads GSAP from a CDN. All three can be served from GitHub Pages with no build step. A later production build could vendor those libraries.
