@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aaron Lee · Chapters</title>
+  <meta name="description" content="A scroll-driven career story for Aaron Lee, from systems administration to AI-native federal compliance.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <p class="proposal">Concept 3 · Chapters · design proposal, not the live site</p>
+
+  <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+
+  <header class="top">
+    <a href="#top">Aaron Lee</a>
+    <nav aria-label="Chapters">
+      <a href="#systems">01</a>
+      <a href="#cloud">02</a>
+      <a href="#hulu">03</a>
+      <a href="#federal">04</a>
+      <a href="#ai">05</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-name">
+      <p class="kicker">Ashburn, VA</p>
+      <h1 id="hero-name">
+        <span>INFRA</span>
+        <span>TO AI</span>
+      </h1>
+      <p class="sub">Aaron Lee · Director of Engineering &amp; Managed Services · EmagineIT</p>
+      <p class="scroll-cue">Scroll the career</p>
+    </section>
+
+    <section class="chapter" id="systems" data-word="SYSTEMS">
+      <p class="num">01</p>
+      <h2>Systems</h2>
+      <p>Jr. Systems Administrator at Torrential Systems, then Tech Ops Engineer at Videology. The foundation is operational: keep the machines honest.</p>
+    </section>
+
+    <section class="chapter alt" id="cloud" data-word="CLOUD">
+      <p class="num">02</p>
+      <h2>Cloud</h2>
+      <p>DevOps at SocialCode and Genius Sports. Lead DevOps Engineer at Wag Labs. Senior DevOps Engineer at FloQast. Automation becomes the through-line.</p>
+    </section>
+
+    <section class="chapter" id="hulu" data-word="SCALE">
+      <p class="num">03</p>
+      <h2>Hulu</h2>
+      <p>Lead Software Engineer, then Software Engineering Manager, DevOps. Developer productivity for Ads Engineering: Terraform modules, Helm charts, Spinnaker, and a multi-region canary pipeline with Istio on EKS.</p>
+    </section>
+
+    <section class="chapter alt" id="federal" data-word="TRUST">
+      <p class="num">04</p>
+      <h2>Federal cloud</h2>
+      <p>Owner of Gemba DevOps, then Head of Infrastructure &amp; Security Operations at Digital Science. Founding US team work on a secure SaaS/PaaS in AWS GovCloud for FedRAMP Moderate and DoD IL4.</p>
+    </section>
+
+    <section class="chapter now" id="ai" data-word="AI">
+      <p class="num">05</p>
+      <h2>AI-native compliance</h2>
+      <p>Director of Engineering &amp; Managed Services at EmagineIT. An AI-native platform for FedRAMP and CMMC: control validation, evidence collection, continuous monitoring, plus a managed services practice for federal cloud and compliance.</p>
+    </section>
+
+    <section class="close" id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact</h2>
+      <a class="magnet" href="mailto:arnlee@pm.com">arnlee@pm.com</a>
+      <a class="magnet" href="https://www.linkedin.com/in/arnnlee/">LinkedIn</a>
+      <a class="magnet" href="https://github.com/arnnlee">GitHub</a>
+      <p>Towson University, B.S. Information Technology, May 2015</p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
